@@ -1,0 +1,833 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Diwali Color Palette */
+  --diwali-gold: #FFD700;
+  --diwali-orange: #FF6B35;
+  --diwali-red: #DC143C;
+  --diwali-deep-blue: #1E3A8A;
+  --diwali-dark-purple: #4C1D95;
+  
+  /* Design Tokens */
+  --animation-duration-fast: 0.3s;
+  --animation-duration-normal: 0.8s;
+  --animation-duration-slow: 1.2s;
+  --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Responsive Typography */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-4xl: clamp(2.25rem, 1.8rem + 2.25vw, 3.75rem);
+  --text-8xl: clamp(4rem, 2rem + 10vw, 8rem);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Keyframe Animations */
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation Base Classes */
+.animate-text-reveal {
+  opacity: 0;
+  animation: textReveal var(--animation-duration-normal) var(--animation-easing) forwards;
+}
+
+.animate-text-reveal-delayed {
+  opacity: 0;
+  animation: textReveal var(--animation-duration-normal) var(--animation-easing) 0.3s forwards;
+}
+
+.animate-fade-in-delayed {
+  opacity: 0;
+  animation: fadeIn var(--animation-duration-normal) var(--animation-easing) 0.6s forwards;
+}
+
+.animate-slide-in-left {
+  opacity: 0;
+  animation: slideInFromLeft var(--animation-duration-normal) var(--animation-easing) forwards;
+}
+
+.animate-slide-in-right {
+  opacity: 0;
+  animation: slideInFromRight var(--animation-duration-normal) var(--animation-easing) forwards;
+}
+
+/* Accessibility: Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-text-reveal,
+  .animate-text-reveal-delayed,
+  .animate-fade-in-delayed,
+  .animate-slide-in-left,
+  .animate-slide-in-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Fallback for when animations don't load */
+.no-js .animate-text-reveal,
+.no-js .animate-text-reveal-delayed,
+.no-js .animate-fade-in-delayed,
+.no-js .animate-slide-in-left,
+.no-js .animate-slide-in-right {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hardware acceleration for animations - only when needed */
+.animate-text-reveal,
+.animate-fade-in-delayed,
+[class*="animate-float"],
+.animate-gradient-shift {
+  transform: translateZ(0);
+}
+
+/* Performance optimization: contain animations */
+.animate-text-reveal,
+.animate-fade-in-delayed,
+[class*="animate-float"] {
+  contain: layout style paint;
+}
+
+/* Responsive layout utilities */
+.responsive-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-container {
+    max-width: 640px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-container {
+    max-width: 768px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-container {
+    max-width: 1024px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-container {
+    max-width: 1280px;
+  }
+}
+
+/* Mobile-first responsive spacing */
+.responsive-spacing {
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-spacing {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-spacing {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-spacing {
+    padding: 3rem;
+  }
+}
+
+/* Enhanced Focus styles for accessibility */
+:focus-visible {
+  outline: 3px solid var(--diwali-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.2);
+  transition: all 0.2s ease-out;
+}
+
+/* Interactive element hover effects */
+.interactive-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.interactive-hover:hover {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.1) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+.interactive-hover:active {
+  transform: translateY(0) scale(0.98);
+  transition: all 0.1s ease-out;
+}
+
+/* Subtle glow effect for interactive elements */
+.glow-on-hover {
+  transition: all 0.3s ease-out;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2);
+  filter: brightness(1.1);
+}
+
+/* Text selection styling */
+::selection {
+  background-color: rgba(255, 215, 0, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: rgba(255, 215, 0, 0.3);
+  color: white;
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Gradient Text Classes */
+.gradient-text {
+  background: linear-gradient(135deg, 
+    var(--diwali-gold) 0%, 
+    var(--diwali-orange) 25%, 
+    var(--diwali-red) 50%, 
+    var(--diwali-gold) 75%, 
+    var(--diwali-orange) 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradientShift 4s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.4));
+}
+
+/* Fallback for browsers that don't support background-clip: text */
+@supports not (-webkit-background-clip: text) {
+  .gradient-text {
+    color: var(--diwali-gold);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+}
+
+/* Diwali Cultural Pattern Classes */
+.diwali-pattern {
+  position: relative;
+}
+
+.diwali-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(220, 20, 60, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.diwali-mandala {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+.diwali-mandala::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255, 107, 53, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.diwali-mandala::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(220, 20, 60, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating animations for particles and decorative elements */
+@keyframes float-1 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-5px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-30px) translateX(-10px) rotate(270deg);
+  }
+}
+
+@keyframes float-2 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-15px) translateX(-8px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(-25px) translateX(12px) rotate(240deg);
+  }
+}
+
+@keyframes float-3 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-10px) translateX(5px) rotate(72deg);
+  }
+  40% {
+    transform: translateY(-20px) translateX(-3px) rotate(144deg);
+  }
+  60% {
+    transform: translateY(-5px) translateX(-8px) rotate(216deg);
+  }
+  80% {
+    transform: translateY(-15px) translateX(6px) rotate(288deg);
+  }
+}
+
+/* Gradient shift animation for text and backgrounds */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+
+/* Background gradient animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Diya (Oil Lamp) Effect */
+.diya-glow {
+  position: relative;
+}
+
+.diya-glow::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(to top, var(--diwali-gold), var(--diwali-orange));
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: flicker 2s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes flicker {
+  0%, 100% { 
+    opacity: 1; 
+    transform: translateX(-50%) scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* Rangoli Pattern Background */
+.rangoli-bg {
+  background-image: 
+    conic-gradient(from 0deg at 50% 50%, 
+      transparent 0deg, 
+      rgba(255, 215, 0, 0.05) 60deg, 
+      transparent 120deg, 
+      rgba(255, 107, 53, 0.05) 180deg, 
+      transparent 240deg, 
+      rgba(220, 20, 60, 0.05) 300deg, 
+      transparent 360deg
+    );
+  background-size: 400px 400px;
+  animation: rotateRangoli 30s linear infinite;
+}
+
+@keyframes rotateRangoli {
+  from { background-position: 0 0; }
+  to { background-position: 400px 400px; }
+}
+
+/* Festive Sparkle Effects */
+.sparkle-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.sparkle-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 0, 0.4),
+    transparent
+  );
+  animation: sparklePass 3s ease-in-out infinite;
+}
+
+@keyframes sparklePass {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Enhanced Background Gradients */
+.diwali-bg-primary {
+  background: linear-gradient(135deg, 
+    #0f0f23 0%,
+    #1e1b4b 15%,
+    #312e81 30%,
+    #1e3a8a 45%,
+    #4c1d95 60%,
+    #581c87 75%,
+    #1e1b4b 90%,
+    #0f0f23 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease-in-out infinite;
+}
+
+.diwali-bg-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.1) 0%,
+    rgba(255, 107, 53, 0.08) 25%,
+    rgba(220, 20, 60, 0.06) 50%,
+    transparent 70%
+  );
+}
+
+/* Rocket Launch Animations */
+@keyframes rocketLaunch {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-80vh) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-85vh) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes skyExplosion {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+@keyframes fireworkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) translateY(-60px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-120px) scale(0.3);
+  }
+}
+
+@keyframes messageFromExplosion {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) translateY(-20px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2) translateY(0px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8) translateY(10px);
+  }
+}
+
+/* Legacy sparkBurst for compatibility */
+@keyframes sparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) translateY(-30px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-60px) scale(0.3);
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover effects on touch devices to prevent sticky hover states */
+  .hover\:scale-110:hover,
+  .hover\:scale-105:hover,
+  .hover\:scale-125:hover,
+  .hover\:-translate-y-2:hover,
+  .hover\:rotate-12:hover,
+  .hover\:-rotate-12:hover,
+  .hover\:rotate-2:hover,
+  .hover\:-rotate-2:hover {
+    transform: none;
+  }
+  
+  /* But keep active states for touch feedback */
+  .hover\:scale-110:active,
+  .hover\:scale-105:active,
+  .hover\:scale-125:active {
+    transform: scale(1.05);
+    transition: transform 0.1s ease-out;
+  }
+  
+  /* Increase touch target sizes */
+  [role="button"], button, .cursor-pointer {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Enhanced touch feedback */
+@media (hover: none) {
+  .interactive-hover:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+    transition: all 0.1s ease-out;
+  }
+}
+
+/* Hover-capable devices get enhanced effects */
+@media (hover: hover) and (pointer: fine) {
+  .enhanced-hover:hover {
+    animation-play-state: paused;
+    filter: brightness(1.2) saturate(1.1);
+  }
+}
+
+/* Performance optimizations */
+.performance-optimized {
+  /* Use GPU acceleration for transforms */
+  transform: translateZ(0);
+  /* Contain layout changes */
+  contain: layout style paint;
+  /* Optimize repaints */
+  backface-visibility: hidden;
+  /* Optimize compositing */
+  isolation: isolate;
+}
+
+/* Reduce motion for better performance on low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable expensive animations */
+  .animate-gradient-shift,
+  .rangoli-bg,
+  .sparkle-container::before {
+    animation: none !important;
+  }
+  
+  /* Simplify complex animations */
+  [class*="animate-float"] {
+    animation: none !important;
+    opacity: 0.6 !important;
+  }
+}
+
+/* Critical CSS for above-the-fold content */
+.critical-content {
+  /* Ensure immediate visibility */
+  opacity: 1;
+  transform: none;
+  /* Prevent layout shifts */
+  contain: layout;
+}
+
+/* Greeting Animation Keyframes */
+@keyframes greetingMainReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes greetingSubtitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateY(5px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes greetingFromReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes greetingBlessingReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile-specific optimizations for greeting text */
+@media (max-width: 768px) {
+  .animate-greeting-main {
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .animate-greeting-subtitle {
+    line-height: 1.2 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .animate-greeting-from {
+    line-height: 1.3 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .animate-greeting-blessing {
+    line-height: 1.5 !important;
+    padding: 0 8px !important;
+  }
+}
+
+/* Respect reduced motion for greeting animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-greeting-main,
+  .animate-greeting-subtitle,
+  .animate-greeting-from,
+  .animate-greeting-blessing {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --diwali-gold: #FFFF00;
+    --diwali-orange: #FF4500;
+    --diwali-red: #FF0000;
+  }
+  
+  .gradient-text {
+    color: #FFFF00;
+    text-shadow: none;
+    -webkit-text-fill-color: #FFFF00;
+  }
+  
+  .diwali-pattern::before,
+  .rangoli-bg,
+  .diwali-bg-overlay {
+    display: none;
+  }
+  
+  /* Enhanced focus visibility in high contrast */
+  :focus-visible {
+    outline: 4px solid #FFFF00;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 8px rgba(255, 255, 0, 0.3);
+  }
+}

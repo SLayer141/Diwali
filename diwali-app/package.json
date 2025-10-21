@@ -1,0 +1,42 @@
+{
+  "name": "diwali-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "build:analyze": "ANALYZE=true next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "export": "next build && next export",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:a11y": "jest --testPathPattern=accessibility",
+    "a11y:audit": "echo 'Open http://localhost:3000?a11y-audit in your browser to run accessibility audit'"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.24",
+    "next": "15.5.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/react": "^4.10.2",
+    "@eslint/eslintrc": "^3",
+    "@next/bundle-analyzer": "^15.5.6",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.11.0",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.6",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

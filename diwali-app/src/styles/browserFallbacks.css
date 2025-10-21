@@ -1,0 +1,429 @@
+/**
+ * Browser Fallbacks CSS
+ * Provides fallback styles for browsers that don't support modern CSS features
+ */
+
+/* Fallbacks for browsers without CSS Grid support */
+.no-grid .grid {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -ms-flex-wrap: wrap !important;
+  flex-wrap: wrap !important;
+}
+
+.no-grid .grid > * {
+  -webkit-box-flex: 1 !important;
+  -ms-flex: 1 1 auto !important;
+  flex: 1 1 auto !important;
+}
+
+/* Fallbacks for browsers without Flexbox support */
+.no-flexbox .flex {
+  display: block !important;
+}
+
+.no-flexbox .flex > * {
+  display: inline-block !important;
+  vertical-align: top !important;
+}
+
+.no-flexbox .justify-center {
+  text-align: center !important;
+}
+
+.no-flexbox .items-center > * {
+  vertical-align: middle !important;
+}
+
+/* Fallbacks for browsers without CSS Custom Properties */
+.no-css-custom-properties {
+  --diwali-gold: #FFD700;
+  --diwali-orange: #FF6B35;
+  --diwali-red: #DC143C;
+  --diwali-deep-blue: #1E3A8A;
+  --diwali-dark-purple: #4C1D95;
+}
+
+.no-css-custom-properties .text-diwali-gold {
+  color: #FFD700 !important;
+}
+
+.no-css-custom-properties .bg-diwali-gold {
+  background-color: #FFD700 !important;
+}
+
+.no-css-custom-properties .border-diwali-gold {
+  border-color: #FFD700 !important;
+}
+
+/* Fallbacks for browsers without CSS Animations */
+.no-css-animations .animate-spin,
+.no-css-animations .animate-pulse,
+.no-css-animations .animate-bounce,
+.no-css-animations [class*="animate-"] {
+  animation: none !important;
+}
+
+.no-css-animations .animate-text-reveal,
+.no-css-animations .animate-fade-in-delayed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Fallbacks for browsers without 3D Transforms */
+.no-3d-transforms .transform-gpu {
+  transform: none !important;
+}
+
+.no-3d-transforms [style*="translateZ"] {
+  transform: none !important;
+}
+
+/* Fallbacks for browsers without Backdrop Filter */
+.no-backdrop-filter .backdrop-blur-sm {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: none !important;
+}
+
+.no-backdrop-filter .backdrop-blur-md {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: none !important;
+}
+
+.no-backdrop-filter .backdrop-blur-lg {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: none !important;
+}
+
+/* Fallbacks for browsers without Clip Path */
+.no-clip-path .clip-path-circle {
+  border-radius: 50% !important;
+  clip-path: none !important;
+}
+
+.no-clip-path .clip-path-polygon {
+  clip-path: none !important;
+}
+
+/* Fallbacks for gradient text (mainly for older Firefox) */
+.no-background-clip-text .gradient-text {
+  color: #FFD700 !important;
+  -webkit-text-fill-color: #FFD700 !important;
+  background: none !important;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* Internet Explorer specific fallbacks */
+.browser-ie .gradient-text {
+  color: #FFD700 !important;
+  filter: progid:DXImageTransform.Microsoft.Glow(color=#FFD700, strength=2) !important;
+}
+
+.browser-ie .backdrop-blur {
+  background-color: #000000 !important;
+  filter: alpha(opacity=70) !important;
+}
+
+.browser-ie .rounded-full {
+  border-radius: 50px !important; /* IE doesn't support percentage border-radius */
+}
+
+/* Safari specific fallbacks */
+.browser-safari.browser-version-13 .backdrop-filter,
+.browser-safari.browser-version-12 .backdrop-filter,
+.browser-safari.browser-version-11 .backdrop-filter {
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: none !important;
+}
+
+.browser-safari .gradient-text {
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Firefox specific fallbacks */
+.browser-firefox.browser-version-87 .backdrop-filter,
+.browser-firefox.browser-version-86 .backdrop-filter,
+.browser-firefox.browser-version-85 .backdrop-filter {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: none !important;
+}
+
+.browser-firefox .gradient-text {
+  background-attachment: fixed !important;
+}
+
+/* Chrome/Edge specific optimizations */
+.browser-chrome .transform-gpu,
+.browser-edge .transform-gpu {
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+}
+
+/* Mobile browser optimizations */
+.is-mobile .animate-spin,
+.is-mobile .animate-pulse {
+  animation-duration: 2s !important; /* Slower animations on mobile */
+}
+
+.is-mobile [class*="animate-float"] {
+  animation-duration: 4s !important;
+}
+
+.is-mobile .particle-effect {
+  opacity: 0.5 !important; /* Reduce particle opacity on mobile */
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .hover\:scale-110:hover,
+  .hover\:scale-105:hover,
+  .hover\:brightness-110:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+  
+  .hover\:scale-110:active,
+  .hover\:scale-105:active {
+    transform: scale(1.02) !important;
+    transition: transform 0.1s ease-out !important;
+  }
+  
+  /* Increase touch targets */
+  [role="button"],
+  button,
+  .cursor-pointer {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 8px !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .gradient-text {
+    color: #FFFF00 !important;
+    -webkit-text-fill-color: #FFFF00 !important;
+    background: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+  
+  .text-diwali-gold {
+    color: #FFFF00 !important;
+  }
+  
+  .text-diwali-orange {
+    color: #FF4500 !important;
+  }
+  
+  .text-diwali-red {
+    color: #FF0000 !important;
+  }
+  
+  /* Remove decorative elements that may interfere with readability */
+  .diwali-pattern::before,
+  .rangoli-bg,
+  .diwali-bg-overlay,
+  [class*="animate-float"] {
+    display: none !important;
+  }
+  
+  /* Enhanced focus visibility */
+  :focus-visible {
+    outline: 4px solid #FFFF00 !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 8px rgba(255, 255, 0, 0.3) !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce,
+  [class*="animate-"] {
+    animation: none !important;
+  }
+  
+  .animate-text-reveal,
+  .animate-fade-in-delayed {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Reduce particle effects */
+  [class*="animate-float"] {
+    animation: none !important;
+    opacity: 0.3 !important;
+  }
+  
+  /* Disable complex background animations */
+  .animate-gradient-shift,
+  .rangoli-bg,
+  .sparkle-container::before {
+    animation: none !important;
+  }
+}
+
+/* Performance optimizations for low-end devices */
+.performance-low * {
+  animation-duration: 0.1s !important;
+  transition-duration: 0.1s !important;
+}
+
+.performance-low .animate-spin,
+.performance-low .animate-pulse,
+.performance-low .animate-bounce {
+  animation: none !important;
+}
+
+.performance-low [class*="animate-float"] {
+  animation: none !important;
+  opacity: 0.2 !important;
+}
+
+.performance-low .gradient-text {
+  color: #FFD700 !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFD700 !important;
+  animation: none !important;
+}
+
+.performance-low .backdrop-blur {
+  backdrop-filter: none !important;
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Print styles */
+@media print {
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce,
+  [class*="animate-"] {
+    animation: none !important;
+  }
+  
+  .gradient-text {
+    color: #000000 !important;
+    background: none !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  
+  .bg-gradient-to-br,
+  .bg-gradient-to-r {
+    background: #ffffff !important;
+  }
+  
+  [class*="animate-float"],
+  .particle-effect {
+    display: none !important;
+  }
+}
+
+/* Fallback fonts for when Google Fonts fail to load */
+.font-poppins {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* No JavaScript fallbacks */
+.no-js .animate-text-reveal,
+.no-js .animate-fade-in-delayed,
+.no-js [class*="animate-"] {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.no-js .lazy-load {
+  opacity: 1 !important;
+}
+
+/* Older browser support (IE11, older Safari) */
+@supports not (display: grid) {
+  .grid {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+}
+
+@supports not (backdrop-filter: blur(10px)) {
+  .backdrop-blur {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+  }
+}
+
+@supports not (-webkit-background-clip: text) {
+  .gradient-text {
+    color: #FFD700 !important;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5) !important;
+  }
+}
+
+@supports not (clip-path: circle(50%)) {
+  .clip-path-circle {
+    border-radius: 50% !important;
+  }
+}
+
+/* Ensure critical content is always visible */
+.critical-content {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Graceful degradation for complex animations */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  [class*="animate-float"] {
+    animation-duration: 6s !important; /* Slower on mobile */
+  }
+}
+
+/* Ensure text remains readable in all scenarios */
+.gradient-text {
+  /* Fallback color in case gradient fails */
+  color: #FFD700;
+}
+
+.gradient-text:not(.no-background-clip-text) {
+  background: linear-gradient(135deg, #FFD700 0%, #FF6B35 25%, #DC143C 50%, #FFD700 75%, #FF6B35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Ensure interactive elements are always accessible */
+[role="button"],
+button,
+.cursor-pointer {
+  cursor: pointer;
+  outline: none;
+}
+
+[role="button"]:focus,
+button:focus,
+.cursor-pointer:focus {
+  outline: 2px solid #FFD700;
+  outline-offset: 2px;
+}
+
+/* Ensure animations don't break layout */
+[class*="animate-"] {
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
